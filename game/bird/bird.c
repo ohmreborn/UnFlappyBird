@@ -81,5 +81,4 @@ const uint8_t* epd_bitmap_allArray[] = {
     frame6,
     frame7
 };
-#define FRAME_COUNT (sizeof(epd_bitmap_allArray) / sizeof(epd_bitmap_allArray[0]))
 

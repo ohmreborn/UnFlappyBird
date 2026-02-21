@@ -49,6 +49,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/ssd1306/ssd1306_fonts.c
     ${CMAKE_CURRENT_SOURCE_DIR}/game/bird/bird.c
     ${CMAKE_CURRENT_SOURCE_DIR}/game/bird/gravity.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/game/obstacle/obstacle.c
 )
 
 # Add include paths

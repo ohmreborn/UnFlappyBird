@@ -1,3 +1,4 @@
+#pragma once
 #include <stdint.h>
 // Frame 0
 extern const uint8_t frame0[];
@@ -16,5 +17,5 @@ extern const uint8_t frame6[];
 // Frame 7
 extern const uint8_t frame7[];
 extern const uint8_t* epd_bitmap_allArray[];
-#define FRAME_COUNT (sizeof(epd_bitmap_allArray) / sizeof(epd_bitmap_allArray[0]))
+#define FRAME_COUNT 8
 

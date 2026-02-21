@@ -1,7 +1,9 @@
 #include "ssd1306.h"
 #include <math.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>  // For memcpy
+#include <gravity.h>
 
 #if defined(SSD1306_USE_I2C)
 
@@ -590,4 +592,35 @@ void ssd1306_SetDisplayOn(const uint8_t on) {
 
 uint8_t ssd1306_GetDisplayOn() {
     return SSD1306.DisplayOn;
+}
+
+void DrawBitmapTransparentWhite(uint8_t x, uint8_t y,
+                                const uint8_t *bitmap,
+                                uint8_t w, uint8_t h, TIM_HandleTypeDef *htim)
+{
+    uint16_t byteWidth = (w + 7) / 8;
+
+    for (uint8_t j = 0; j < h; j++)
+    {
+        for (uint8_t i = 0; i < w; i++)
+        {
+            uint8_t byte = bitmap[j * byteWidth + i / 8];
+            uint8_t bit  = byte & (128 >> (i & 7));
+
+            // Invert logic:
+            // original 0 = bird
+            // original 1 = background
+            if (!bit)
+            {
+                uint8_t c = y+j;
+                uint8_t a = SSD1306_Buffer[x+i + (c / 8) * SSD1306_WIDTH];
+                uint8_t b = 1<<(c%8);
+                uint8_t d = a & b;
+                if (d){
+                    reset_game(htim);
+                }
+                ssd1306_DrawPixel(x + i, y + j, White);
+            }
+        }
+    }
 }
